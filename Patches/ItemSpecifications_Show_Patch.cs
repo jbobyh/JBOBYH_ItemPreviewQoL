@@ -2,7 +2,7 @@
 using EFT.Communications;
 using EFT.UI;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System;
 using System.IO;
 using System.Linq;
@@ -20,9 +20,10 @@ namespace JBOBYH_ItemPreviewQoL.Patches
         }
 
         [PatchPostfix]
-        private static void Postfix(ItemSpecificationPanel __instance, InteractionButtonsContainer ____interactionButtonsContainer)
+        private static void Postfix(ItemSpecificationPanel __instance)
         {
             if (!Plugin.ShowScreenshotButton.Value) return;
+            InteractionButtonsContainer ____interactionButtonsContainer = __instance._interactionButtonsContainer;
             SimpleContextMenuButton _buttonTemplate = ____interactionButtonsContainer._buttonTemplate;
             RectTransform _buttonsContainer = ____interactionButtonsContainer._buttonsContainer;
 
@@ -40,7 +41,7 @@ namespace JBOBYH_ItemPreviewQoL.Patches
                     string safeName = string.Concat(name.Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
                     string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Escape from Tarkov", "Screenshots");
                     Directory.CreateDirectory(folder);
-                    string path = Path.Combine(folder, $"{safeName} {DateTimeExtensions.Now:yyyy-MM-dd[HH-mm-ss]}.png");
+                    string path = Path.Combine(folder, $"{safeName} {DateTimeExtensions.Now.ToString("yyyy-MM-dd[HH-mm-ss]")}.png");
                     if (CaptureFromRenderTexture(rawImage, path))
                     {
                         NotificationManager.DisplayMessageNotification($"Screeshot saved: {path}", ENotificationDurationType.Default, ENotificationIconType.Default, null);
