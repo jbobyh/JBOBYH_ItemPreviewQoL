@@ -13,7 +13,7 @@ namespace JBOBYH_ItemPreviewQoL.Patches
     /// </summary>
     internal class InfoWindow_OnPointerClick_Patch : ModulePatch
     {
-        protected override MethodBase GetTargetMethod() => AccessTools.Method(typeof(InfoWindow), "OnPointerClick");
+        protected override MethodBase GetTargetMethod() => AccessTools.Method(typeof(InfoWindow), nameof(InfoWindow.OnPointerClick));
         // Используем Postfix, чтобы не сломать оригинальную логику (вывод окна на передний план)
         [PatchPostfix]
         private static void Postfix(InfoWindow __instance, PointerEventData eventData)
