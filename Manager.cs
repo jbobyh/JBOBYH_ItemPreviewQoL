@@ -1,10 +1,6 @@
-﻿using BepInEx;
-using EFT.Communications;
-using EFT.UI;
+﻿using EFT.UI;
 using EFT.UI.WeaponModding;
 using HarmonyLib;
-using JBOBYH_ItemPreviewQoL;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;

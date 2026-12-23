@@ -1,7 +1,6 @@
 using EFT.UI;
 using SPT.Reflection.Patching;
 using HarmonyLib;
-using JBOBYH_ItemPreviewQoL;
 using System.Reflection;
 
 namespace JBOBYH_ItemPreviewQoL.Patches

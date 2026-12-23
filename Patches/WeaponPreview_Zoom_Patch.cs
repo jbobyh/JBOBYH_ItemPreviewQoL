@@ -1,6 +1,5 @@
 using EFT.UI.WeaponModding;
 using HarmonyLib;
-using JBOBYH_ItemPreviewQoL;
 using SPT.Reflection.Patching;
 using System.Reflection;
 using UnityEngine;
