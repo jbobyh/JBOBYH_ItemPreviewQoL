@@ -1,7 +1,7 @@
 ﻿using BepInEx;
-using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using JBOBYH_ItemPreviewQoL.Patches;
 using System;
 
@@ -9,14 +9,14 @@ namespace JBOBYH_ItemPreviewQoL
 {
     [BepInDependency("com.tyfon.uifixes", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
-    public class Plugin : BaseUnityPlugin
+    public class Plugin : BasePlugin
     {
         public static ConfigEntry<bool> EnablePlugin;
         public static ConfigEntry<bool> ShowScreenshotButton;
         public static ManualLogSource LogSource;
-        private void Awake()
+        public override void Load()
         {
-            LogSource = Logger;
+            LogSource = Log;
 
             EnablePlugin = Config.Bind(
                 "General",
@@ -44,12 +44,12 @@ namespace JBOBYH_ItemPreviewQoL
                 new StretchArea_OnDrag_Patch().Enable();
                 new ItemSpecifications_Show_Patch().Enable();
 
-                Logger.LogInfo("[Item Preview QoL] Plugin loaded!");
+                LogSource.LogInfo("[Item Preview QoL] Plugin loaded!");
             }
             catch (Exception e)
             {
-                Logger.LogError($"[Item Preview QoL] Loading error: {e.Message}");
-                Logger.LogError(e.StackTrace);
+                LogSource.LogError($"[Item Preview QoL] Loading error: {e.Message}");
+                LogSource.LogError(e.StackTrace);
             }
         }
 
@@ -72,7 +72,7 @@ namespace JBOBYH_ItemPreviewQoL
         {
             if (!IsTyfonPresent.HasValue)
             {
-                IsTyfonPresent = Chainloader.PluginInfos.ContainsKey("com.tyfon.uifixes");
+                IsTyfonPresent = IL2CPPChainloader.Instance.Plugins.ContainsKey("com.tyfon.uifixes");
             }
 
             return IsTyfonPresent.Value;

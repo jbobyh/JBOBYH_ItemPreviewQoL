@@ -1,9 +1,9 @@
 using EFT.UI;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using HarmonyLib;
-using JBOBYH_ItemPreviewQoL;
 using UnityEngine.EventSystems;
 using System.Reflection;
+using InfoWindowParent = EFT.UI.Window<EFT.UI.WindowContext>;
 
 namespace JBOBYH_ItemPreviewQoL.Patches
 {
@@ -13,10 +13,10 @@ namespace JBOBYH_ItemPreviewQoL.Patches
     /// </summary>
     internal class InfoWindow_OnPointerClick_Patch : ModulePatch
     {
-        protected override MethodBase GetTargetMethod() => AccessTools.Method(typeof(InfoWindow), "OnPointerClick");
+        protected override MethodBase GetTargetMethod() => AccessTools.Method(typeof(InfoWindowParent), nameof(InfoWindowParent.OnPointerClick));
         // »спользуем Postfix, чтобы не сломать оригинальную логику (вывод окна на передний план)
         [PatchPostfix]
-        private static void Postfix(InfoWindow __instance, PointerEventData eventData)
+        private static void Postfix(InfoWindowParent __instance, PointerEventData eventData)
         {
             // ≈сли наш мод выключен, ничего не делаем
             if (!Plugin.EnablePlugin.Value) return;

@@ -1,10 +1,5 @@
-﻿using BepInEx;
-using EFT.Communications;
-using EFT.UI;
+﻿using EFT.UI;
 using EFT.UI.WeaponModding;
-using HarmonyLib;
-using JBOBYH_ItemPreviewQoL;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -34,7 +29,7 @@ namespace JBOBYH_ItemPreviewQoL.Patches
         private Transform _previewPivot;
         private Transform _rotator;
         private Camera _weaponCamera;
-        private List<Light> _lights;
+        private Il2CppSystem.Collections.Generic.List<Light> _lights;
         private CameraLightSwitcher _lightSwitcher;
         private Dictionary<Light, TransformState> _originalLightStates;
         private readonly ItemInfoWindowLabels _instance;
@@ -70,7 +65,7 @@ namespace JBOBYH_ItemPreviewQoL.Patches
                 if (_previewPivot == null && _weaponPreview != null)
                 {
                     // Доступ к приватному полю _previewPivot через рефлексию (более надежно, чем поиск по имени)
-                    _previewPivot = AccessTools.Field(typeof(WeaponPreview), "_previewPivot").GetValue(_weaponPreview) as Transform;
+                    _previewPivot = _weaponPreview._previewPivot;
                 }
                 return _previewPivot;
             }
@@ -83,13 +78,13 @@ namespace JBOBYH_ItemPreviewQoL.Patches
                 if (_weaponCamera == null && _weaponPreview != null)
                 {
                     // Доступ к приватному полю _weaponPreviewCamera
-                    _weaponCamera = AccessTools.Field(typeof(WeaponPreview), "_weaponPreviewCamera").GetValue(_weaponPreview) as Camera;
+                    _weaponCamera = _weaponPreview._weaponPreviewCamera;
                 }
                 return _weaponCamera;
             }
         }
 
-        public List<Light> Lights
+        public Il2CppSystem.Collections.Generic.List<Light> Lights
         {
             get
             {
@@ -562,7 +557,7 @@ namespace JBOBYH_ItemPreviewQoL.Patches
                 var newIconGO = UnityEngine.Object.Instantiate(originalIconTransform.gameObject, newButtonGO.transform, false);
                 newIconGO.name = "Fullscreen_Icon";
                 newIconGO.transform.localScale = new Vector3(1.04f, 0.8182f, 1f);
-                newIconGO.transform.localPosition = new Vector3(-21.08f, -8.5f, 0f);
+                newIconGO.transform.localPosition = new Vector3(-21.08f, 0f, 0f);
             }
 
             var newButton = newButtonGO.GetComponent<Button>();

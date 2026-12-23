@@ -1,6 +1,6 @@
 using EFT.UI;
 using EFT.UI.WeaponModding;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using HarmonyLib;
 using System.Reflection;
 
